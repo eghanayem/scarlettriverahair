@@ -3,8 +3,9 @@
 // TO ADD A PHOTO
 //   1. Put it in  assets/gallery/  (JPG or WebP, about 1600px on the long side).
 //   2. Add one line below with the file name and a short description of the hairstyle.
-// That is all. The page reads each photo's shape, places it, and sizes the columns so they always end
-// together with no cropping. The first photos in the list sit nearest the top.
+// That is all. The page repeats a pattern of one big photo beside two small ones, then a row of photos,
+// with the big one swapping sides. Nothing is cropped and every row ends level.
+// The order of this list decides the order on the page. The first photo is big.
 
 const GALLERY_PHOTOS = [
   { file: 'soft-waves-golden-brown-back.jpg',
@@ -57,17 +58,30 @@ const GALLERY_PHOTOS = [
     alt: "Stylist pinning a client's half-up twist with soft curls during an appointment" },
 ];
 
-// Puts each photo in the shortest column, then finds the column widths that make every column the same height.
-// shapes: height divided by width, one per photo. Widths come back as  percent of the row + a number of gaps.
-function layoutGallery(shapes, count) {
-  const cols = Array.from({ length: Math.min(count, shapes.length) }, () => ({ items: [], h: 0 }));
-  shapes.forEach((h, i) => {
-    const c = cols.reduce((a, b) => (b.h < a.h - 0.001 ? b : a));
-    c.items.push(i); c.h += h;
-  });
-  const inv = cols.reduce((s, c) => s + 1 / c.h, 0);
-  const gaps = cols.reduce((s, c) => s + (c.items.length - 1) / c.h, 0) - (cols.length - 1);
-  return cols.map(c => ({ items: c.items, percent: 100 / inv / c.h, gaps: (gaps / inv - (c.items.length - 1)) / c.h }));
+// Splits the photos into groups: a "feature" (one big, two stacked small) or a plain row.
+// It never leaves a single photo alone at the end.
+function layoutGallery(total, perRow) {
+  const groups = [];
+  let next = 0, feature = true, flip = false;
+  while (next < total) {
+    const left = total - next;
+    let size = feature ? 3 : perRow;
+    let big = feature && left >= 3 && left !== 4;
+    if (!big) size = left === 4 ? 2 : Math.min(perRow, left);
+    if (!big && left - size === 1) size = size === 2 ? 3 : size - 1;
+    groups.push({ big, flip: big && flip, items: Array.from({ length: size }, (_, i) => next + i) });
+    if (big) flip = !flip;
+    feature = !feature;
+    next += size;
+  }
+  return groups;
+}
+
+// Width of the small stack beside a big photo, so both sides are exactly the same height.
+// Shapes are height divided by width.
+function stackWidth(big, a, b, gap) {
+  const sum = a + b + big;
+  return 'calc((100% - ' + gap + ') * ' + (big / sum).toFixed(5) + ' - ' + gap + ' * ' + (1 / sum).toFixed(5) + ')';
 }
 
 function Gallery() {
@@ -81,7 +95,16 @@ function Gallery() {
     }
   };
   const gap = isM ? 'var(--space-3)' : 'var(--space-4)';
-  const cols = layoutGallery(GALLERY_PHOTOS.map(p => shapes[p.file] || 1.35), isM ? 2 : 3);
+  const groups = layoutGallery(GALLERY_PHOTOS.length, isM ? 2 : 3);
+  const shape = i => shapes[GALLERY_PHOTOS[i].file] || 1.35;
+  const photo = (i, style) => {
+    const p = GALLERY_PHOTOS[i];
+    return (
+      <img key={p.file} src={(window.ASSET_BASE || '../../assets/') + 'gallery/' + p.file} alt={p.alt}
+        loading={i < 3 ? 'eager' : 'lazy'} ref={el => measure(p.file, el)} onLoad={e => measure(p.file, e.target)}
+        style={{ ...galStyles.photo, aspectRatio: '1 / ' + shape(i).toFixed(4), ...style }} />
+    );
+  };
 
   return (
     <div style={{ ...galStyles.page, ...(isM ? { padding: 'var(--space-13) 0 0' } : {}) }}>
@@ -95,18 +118,25 @@ function Gallery() {
         </div>
 
         <div className="gal-collage" style={{ ...galStyles.collage, gap }}>
-          {cols.map((c, n) => (
-            <div key={n} style={{ ...galStyles.col, gap, flex: '0 0 calc(' + c.percent.toFixed(4) + '% + ' + c.gaps.toFixed(4) + ' * ' + gap + ')' }}>
-              {c.items.map(i => {
-                const p = GALLERY_PHOTOS[i];
-                return (
-                  <img key={p.file + i} src={(window.ASSET_BASE || '../../assets/') + 'gallery/' + p.file} alt={p.alt}
-                    loading={i < 3 ? 'eager' : 'lazy'} ref={el => measure(p.file, el)} onLoad={e => measure(p.file, e.target)}
-                    style={{ ...galStyles.photo, aspectRatio: '1 / ' + (shapes[p.file] || 1.35).toFixed(4) }} />
-                );
-              })}
-            </div>
-          ))}
+          {groups.map((g, n) => {
+            if (!g.big) {
+              return (
+                <div key={n} style={{ ...galStyles.row, gap }}>
+                  {g.items.map(i => photo(i, { flex: (1 / shape(i)).toFixed(4) + ' 1 0', width: 0 }))}
+                </div>
+              );
+            }
+            const [first, a, b] = g.items;
+            return (
+              <div key={n} style={{ ...galStyles.row, gap, flexDirection: g.flip ? 'row-reverse' : 'row' }}>
+                {photo(first, { flex: '1 1 0', width: 0 })}
+                <div style={{ ...galStyles.stack, gap, flex: '0 0 ' + stackWidth(shape(first), shape(a), shape(b), gap) }}>
+                  {photo(a)}
+                  {photo(b)}
+                </div>
+              </div>
+            );
+          })}
         </div>
 
         <div style={galStyles.foot}>
@@ -144,8 +174,9 @@ const galStyles = {
     fontFamily: 'var(--font-sans)', fontSize: 'var(--text-sm)', fontWeight: 300,
     lineHeight: 1.8, color: 'var(--color-text-muted)', maxWidth: 520, margin: '0 auto',
   },
-  collage: { display: 'flex', alignItems: 'flex-start' },
-  col: { display: 'flex', flexDirection: 'column', minWidth: 0 },
+  collage: { display: 'flex', flexDirection: 'column' },
+  row: { display: 'flex', alignItems: 'flex-start' },
+  stack: { display: 'flex', flexDirection: 'column', minWidth: 0 },
   photo: { display: 'block', width: '100%', objectFit: 'cover', background: 'var(--cream-warm)' },
   empty: {
     fontFamily: 'var(--font-sans)', fontSize: 'var(--text-sm)', fontWeight: 300,
