@@ -1,0 +1,156 @@
+/* GENERATED from colors_and_type.css by tools/sync-tokens.js — do not edit by hand.
+   Variables only (no element rules), so pages can use var(--token) without picking up global h1/h2/p styles. */
+
+:root {
+  /* Primary Palette */
+  --mustard:        #C8961C;   /* Brand primary — mustard/golden yellow */
+  --mustard-deep:   #A37912;   /* Darker gold — Blowout Club bg */
+  --mustard-light:  #F0D882;   /* Light cream-yellow — text on dark */
+  --mustard-pale:   #F5ECC8;   /* Very pale mustard — light bg tint */
+  --mustard-ink:    #7A5A0A;   /* Deepest gold text — small gold text on warm cream panels */
+  --mustard-text:   #8A6510;   /* Gold for TEXT on cream/white (4.6:1+). Use --mustard only for fills, borders, large display */
+
+  --green-dark:     #2C4820;   /* Deep forest green — primary dark */
+  --green-medium:   #4A6E32;   /* Medium green — accents, branches */
+  --green-light:    #7A9E60;   /* Soft green — supporting */
+  --green-pale:     #B5CFA0;   /* Pale green — small labels on dark green (AA) */
+
+  --cream:          #F5F0E6;   /* Warm off-white — primary bg */
+  --cream-warm:     #EDE5D3;   /* Deeper cream — cards, tinted panels */
+  --beige:          #D4C5A9;   /* Warm beige — borders, dividers */
+  --sand:           #C9B48A;   /* Earthy sand — lifestyle warmth */
+
+  --black:          #1A1A1A;   /* Near-black — primary text */
+  --charcoal:       #3D3D3D;   /* Charcoal — secondary text */
+  --white:          #FFFFFF;   /* Pure white */
+  --ink-soft:       #2B2B2B;   /* Near-black text on mustard fills */
+  --line-soft:      #E2D8C2;   /* Hairline dividers on cream */
+
+  /* Bridal accents — bridal page only; everything else on it uses the main palette */
+  --bridal-mauve:       #AC99A1;   /* Botanical line art, from the Bridal Hair Guide */
+  --bridal-mauve-text:  #6E5560;   /* Mauve for small text (AA on cream and blush) */
+  --bridal-blush:       #EFE8E5;   /* Section tint on the bridal page */
+  --bridal-line:        #CFC1C3;   /* Hairlines and card borders */
+
+  /* Semantic Colors */
+  --color-bg:           var(--cream);
+  --color-bg-dark:      var(--green-dark);
+  --color-bg-brand:     var(--mustard-deep);
+  --color-surface:      var(--white);
+  --color-surface-tint: var(--cream-warm);
+
+  --color-text-primary:   var(--black);
+  --color-text-secondary: var(--charcoal);
+  --color-text-body:      #555555;   /* Paragraph text on cream/white */
+  --color-text-soft:      #595959;   /* Small text on warm cream (#EDE5D3) surfaces */
+  --color-text-muted:     #666666;   /* was beige, which was too faint to read as text; use --beige for borders */
+  --color-text-on-dark:   var(--cream);
+  --color-text-on-brand:  var(--mustard-light);
+
+  --color-accent:         var(--mustard);
+  --color-accent-dark:    var(--mustard-deep);
+  --color-brand-green:    var(--green-dark);
+
+  --color-border:         var(--beige);
+  --color-border-strong:  var(--charcoal);
+  --color-border-field:   #9A8E73;   /* Form-field outline (3:1 on white) */
+
+  /* ============================================================
+     TYPOGRAPHY TOKENS
+     ============================================================ */
+
+  /* Font Families */
+  --font-serif:       'Cormorant Garamond', Georgia, serif;
+  --font-script:      'Great Vibes', cursive;
+  --font-handwritten: 'Caveat', cursive;
+  --font-wordmark:    var(--font-serif);   /* 'Scarlett Rivera Hair' name, set italic. Swap when the official logo arrives */
+  --font-sans:        'Jost', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Weights */
+  --weight-light:   300;
+  --weight-regular: 400;
+  --weight-medium:  500;
+  --weight-semibold:600;
+
+  /* Scale */
+  --text-2xs:   11px;   /* Smallest allowed text: caps labels, tags, prices notes (AA floor) */
+  --text-xs:    12px;
+  --text-sm:    14px;
+  --text-base:  16px;
+  --text-md:    18px;
+  --text-lg:    22px;
+  --text-xl:    28px;
+  --text-2xl:   36px;
+  --text-3xl:   48px;
+  --text-4xl:   64px;
+  --text-5xl:   80px;
+  --text-hero:  96px;
+
+  /* Line Heights */
+  --leading-tight:  1.1;
+  --leading-snug:   1.25;
+  --leading-normal: 1.5;
+  --leading-loose:  1.75;
+
+  /* Letter Spacing */
+  --tracking-tight:  -0.02em;
+  --tracking-normal:  0;
+  --tracking-wide:    0.08em;
+  --tracking-widest:  0.18em;
+
+  /* ============================================================
+     SPACING TOKENS
+     ============================================================ */
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   20px;
+  --space-6:   24px;
+  --space-7:   28px;
+  --space-8:   32px;
+  --space-9:   36px;
+  --space-10:  40px;
+  --space-11:  44px;
+  --space-12:  48px;
+  --space-13:  52px;
+  --space-14:  56px;
+  --space-16:  64px;
+  --space-18:  72px;
+  --space-20:  80px;
+  --space-24:  96px;
+
+  /* Borders and layout columns */
+  --border-width:       1px;
+  --border-width-thick: 2px;
+  --size-col-brand:     220px;   /* footer brand column */
+  --size-col-photo:     380px;   /* About page photo column */
+
+  /* ============================================================
+     BORDER RADIUS
+     ============================================================ */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-pill: 999px;
+  --radius-none: 0px;
+  /* Brand uses minimal rounding — mostly sharp or pill; no heavy card rounding */
+
+  /* ============================================================
+     SHADOWS
+     ============================================================ */
+  --shadow-sm:  0 1px 3px rgba(26,26,26,0.08);
+  --shadow-md:  0 4px 16px rgba(26,26,26,0.10);
+  --shadow-lg:  0 8px 32px rgba(26,26,26,0.14);
+  --shadow-lift: 0 2px 8px rgba(26,26,26,0.12), 0 8px 24px rgba(26,26,26,0.08);
+
+  /* ============================================================
+     TRANSITIONS
+     ============================================================ */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1); /* @kind other */
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1); /* @kind other */
+  --duration-fast:   150ms; /* @kind other */
+  --duration-base:   250ms; /* @kind other */
+  --duration-slow:   400ms; /* @kind other */
+}
