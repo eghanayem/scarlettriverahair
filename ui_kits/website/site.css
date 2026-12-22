@@ -1,0 +1,16 @@
+/* Base styles shared by the preview and the real website */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--cream); overflow-x: clip; -webkit-text-size-adjust: 100%; }
+img { max-width: 100%; }
+a { color: var(--mustard-text); }
+a:hover { color: var(--mustard-ink); }
+
+/* Keyboard focus: a dark ring inside a cream ring, so it shows on both light and dark sections */
+:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; box-shadow: 0 0 0 6px var(--cream); }
+.skip-link {
+  position: absolute; left: var(--space-4); top: var(--space-4); z-index: 200; transform: translateY(-300%);
+  background: var(--black); color: var(--cream); padding: var(--space-3) var(--space-5); font: 500 14px var(--font-sans);
+}
+.skip-link:focus { transform: none; color: var(--cream); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
