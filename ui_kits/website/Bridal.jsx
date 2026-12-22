@@ -30,8 +30,8 @@ function Bridal({ onNavigate }) {
 
       {/* Page Header */}
       <div style={bStyles.headWrap}>
-      <img src={(window.ASSET_BASE || '../../assets/') + 'bridal/floral-top-right.webp'} alt="" style={bStyles.floralRight} />
-      <img src={(window.ASSET_BASE || '../../assets/') + 'bridal/floral-left.webp'} alt="" style={bStyles.floralLeft} />
+      <img src={(window.ASSET_BASE || '../../assets/') + 'bridal/sprig-corner.webp'} alt="" style={bStyles.floralRight} />
+      <img src={(window.ASSET_BASE || '../../assets/') + 'bridal/sprig-stem.webp'} alt="" style={bStyles.floralLeft} />
       <div style={{ ...bStyles.pageHead, ...(isM ? { padding: 'var(--space-12) var(--space-5) var(--space-10)' } : {}) }}>
         <p style={bStyles.eyebrow}>Chicago Suburbs &amp; Beyond</p>
         <h1 style={{ ...bStyles.title, ...(isM ? { fontSize: 'var(--text-2xl)' } : {}) }}>Bridal Hair</h1>
@@ -91,7 +91,7 @@ function Bridal({ onNavigate }) {
 
       {/* CTA */}
       <div style={{ ...bStyles.cta, ...(isM ? { padding: 'var(--space-13) 0' } : {}) }}>
-        <img src={(window.ASSET_BASE || '../../assets/') + 'bridal/floral-top-right.webp'} alt="" style={{ ...bStyles.floralRight, opacity: 0.4 }} />
+        <img src={(window.ASSET_BASE || '../../assets/') + 'bridal/sprig-corner.webp'} alt="" style={{ ...bStyles.floralRight, opacity: 0.4 }} />
         <div style={{ ...bStyles.ctaInner, ...(isM ? { padding: '0 var(--space-5)' } : {}) }}>
           <p style={bStyles.ctaScript}>Ready to begin?</p>
           <p style={bStyles.ctaSub}>Let's make your wedding unforgettable!</p>
@@ -115,7 +115,7 @@ const bStyles = {
     position: 'relative', overflow: 'hidden',
     borderBottom: 'var(--border-width) solid var(--bridal-line)',
   },
-  // Corner art is cropped at the page edge in the guide, so keep both flush to the edges.
+  // Original dogwood art, drawn for this site. Both stems run off the page, so keep them flush to the edges.
   floralRight: {
     position: 'absolute', top: 0, right: 0, width: 'clamp(9rem, 27vw, 22rem)', pointerEvents: 'none',
   },
